@@ -6,11 +6,18 @@ readme = "README.md"
 requires-python = ">=3.9"
 dependencies = [
     "discord-py>=2.7.1",
+    "python-dotenv>=1.2.1",
 ]
 
 [project.scripts]
-happy = "happy:main"
+bot = "happy:main"
 
 [build-system]
 requires = ["uv_build>=0.14.0,<0.15.0"]
 build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "ruff>=0.17.8",
+    "ty>=1.5.0",
+]
