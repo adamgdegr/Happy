@@ -20,7 +20,7 @@ class Happy(discord.Client):
 
     async def setup_hook(self) -> None:
         synced = await self.tree.sync()
-        print(f"Attempted to sync {len(synced)} commands globally.")
+        print(f"Synced {len(synced)} commands globally.")
 
 
 @app_commands.command(description="Check the bot's Discord gateway latency.")
