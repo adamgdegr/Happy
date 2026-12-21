@@ -1,15 +1,13 @@
 import os
 
 import discord
-from discord import app_commands
 from dotenv import load_dotenv
 
 
-class Happy(discord.Client):
+class Happy(discord.Bot):
     def __init__(self) -> None:
         super().__init__(intents=discord.Intents.default())
-        self.tree = app_commands.CommandTree(self)
-        self.tree.add_command(ping)
+        self.add_application_command(ping)
 
     async def on_ready(self):
         if self.user is not None:
@@ -18,15 +16,12 @@ class Happy(discord.Client):
             print("Logged in as Unknown User (ID: Unknown)")
         print("Connected to Discord servers.")
 
-    async def setup_hook(self) -> None:
-        synced = await self.tree.sync()
-        print(f"Synced {len(synced)} commands globally.")
 
+@discord.slash_command(description="Check the bot's Discord gateway latency.")
+async def ping(ctx: discord.ApplicationContext) -> None:
+    latency_ms = ctx.bot.latency * 1000
+    await ctx.respond(f"Pong! {latency_ms:.0f} ms")
 
-@app_commands.command(description="Check the bot's Discord gateway latency.")
-async def ping(interaction: discord.Interaction) -> None:
-    latency_ms = interaction.client.latency * 1000
-    await interaction.response.send_message(f"Pong! {latency_ms:.0f} ms")
 
 def main() -> None:
     load_dotenv(".env")
